@@ -26,7 +26,7 @@ export function staticAnalysis(sourceCode) {
   let totalRisk = 0;
 
   for (const vuln of VULNERABILITY_PATTERNS) {
-    const matches = sourceCode.match(new RegExp(vuln.pattern, 'g'));
+    const matches = sourceCode.match(new RegExp(vuln.pattern.source, vuln.pattern.flags + 'g'));
     if (matches) {
       findings.push({
         name: vuln.name,
@@ -114,7 +114,7 @@ export async function fullAnalysis(sourceCode, apiKey) {
     }
   }
 
-  const combinedScore = aiResult?.riskScore
+  const combinedScore = typeof aiResult?.riskScore === 'number'
     ? Math.round((staticResult.riskScore + aiResult.riskScore) / 2)
     : staticResult.riskScore;
 

@@ -45,12 +45,19 @@ contract SecurityRegistry {
     }
 
     function authorizeAuditor(address auditor) external onlyOwner {
+        require(auditor != address(0), "Invalid address");
         authorizedAuditors[auditor] = true;
         emit AuditorAuthorized(auditor);
     }
 
     function revokeAuditor(address auditor) external onlyOwner {
+        require(auditor != address(0), "Invalid address");
         authorizedAuditors[auditor] = false;
+    }
+
+    function transferOwnership(address newOwner) external onlyOwner {
+        require(newOwner != address(0), "Invalid address");
+        owner = newOwner;
     }
 
     function submitAudit(
@@ -94,6 +101,10 @@ contract SecurityRegistry {
     ) {
         AuditReport memory r = audits[auditId];
         return (r.contractAddress, r.auditor, r.riskScore, r.severity, r.vulnerabilities, r.summary, r.timestamp);
+    }
+
+    function getDetailedReport(uint256 auditId) external view returns (string memory) {
+        return audits[auditId].detailedReport;
     }
 
     function getContractAudits(address _contract) external view returns (uint256[] memory) {

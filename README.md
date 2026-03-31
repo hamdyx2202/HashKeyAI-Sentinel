@@ -105,7 +105,7 @@ HashKeyAI-Sentinel/
 │   └── SecurityRegistry.sol    # On-chain audit registry
 ├── src/
 │   ├── analyzer.js             # Static + AI security analyzer
-│   ├── deploy.js               # HashKey Chain deployment script
+│   ├── connect.js              # HashKey Chain testnet connection
 │   └── demo.js                 # Full demo with live testnet data
 ├── package.json
 ├── README.md
