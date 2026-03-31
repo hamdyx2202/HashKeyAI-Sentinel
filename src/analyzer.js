@@ -14,7 +14,7 @@ const VULNERABILITY_PATTERNS = [
   { name: 'Block.timestamp Dependency', pattern: /block\.timestamp/i, severity: 'low', weight: 5 },
   { name: 'Integer Overflow (pre-0.8)', pattern: /pragma solidity \^0\.[0-7]\./i, severity: 'medium', weight: 10 },
   { name: 'Unprotected Ether Withdrawal', pattern: /\.transfer\(|\.send\(/i, severity: 'medium', weight: 10 },
-  { name: 'Missing Access Control', pattern: /function.*public|function.*external/i, severity: 'medium', weight: 8 },
+  { name: 'Missing Access Control', pattern: /function\s+\w+\s*\([^)]*\)\s*(public|external)\s+(?!view|pure)/i, severity: 'medium', weight: 8 },
   { name: 'Hardcoded Address', pattern: /0x[a-fA-F0-9]{40}/i, severity: 'low', weight: 3 },
 ];
 

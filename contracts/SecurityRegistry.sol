@@ -49,6 +49,10 @@ contract SecurityRegistry {
         emit AuditorAuthorized(auditor);
     }
 
+    function revokeAuditor(address auditor) external onlyOwner {
+        authorizedAuditors[auditor] = false;
+    }
+
     function submitAudit(
         address _contractAddress,
         uint256 _riskScore,

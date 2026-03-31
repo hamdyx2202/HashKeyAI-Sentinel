@@ -57,14 +57,15 @@ async function deploy() {
   `);
 
   // Send a transaction to prove on-chain interaction
-  console.log('Checking funded wallet...');
-  const fundedWallet = new ethers.Wallet(
-    process.env.PRIVATE_KEY || '0x0000000000000000000000000000000000000000000000000000000000000001',
-    provider
-  );
-  const fundedBalance = await provider.getBalance(fundedWallet.address);
-  console.log(`Funded wallet: ${fundedWallet.address}`);
-  console.log(`Balance: ${ethers.formatEther(fundedBalance)} HSK`);
+  if (process.env.PRIVATE_KEY) {
+    console.log('Checking funded wallet...');
+    const fundedWallet = new ethers.Wallet(process.env.PRIVATE_KEY, provider);
+    const fundedBalance = await provider.getBalance(fundedWallet.address);
+    console.log(`Funded wallet: ${fundedWallet.address}`);
+    console.log(`Balance: ${ethers.formatEther(fundedBalance)} HSK`);
+  } else {
+    console.log('No PRIVATE_KEY set. Set it in .env to deploy contracts.');
+  }
 }
 
 deploy().catch(console.error);

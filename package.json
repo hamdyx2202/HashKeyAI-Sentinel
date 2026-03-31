@@ -5,8 +5,7 @@
   "type": "module",
   "scripts": {
     "demo": "node src/demo.js",
-    "server": "node src/server.js",
-    "deploy": "node src/deploy.js"
+    "connect": "node src/deploy.js"
   },
   "keywords": ["hashkey", "ai", "security", "smart-contract", "audit"],
   "author": "hamdyx2202",
