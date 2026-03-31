@@ -10,7 +10,7 @@ AI
 https://github.com/hamdyx2202/HashKeyAI-Sentinel
 
 ## Demo Video
-[PASTE YOUTUBE LINK AFTER RECORDING]
+https://www.youtube.com/watch?v=EjBM4iCGoRo
 
 ## Short Description (max 256 chars)
 AI-powered smart contract security analyzer on HashKey Chain. Scans Solidity code for 10 vulnerability types, scores risk 0-100, and stores audit results on-chain via SecurityRegistry contract.
